@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treinamento SDR — Winnie Oliveira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown: #7B4F2E;
+      --brown-light: #A0704E;
+      --beige: #F0EAE0;
+      --beige-dark: #E4DBCF;
+      --black: #111111;
+      --gray: #555555;
+      --gray-light: #999999;
+      --border: #DDD6CC;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 400;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px 48px 56px;
+    }
+    .header-eyebrow {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .header h1 em {
+      font-style: italic;
+      color: var(--beige);
+    }
+    .header-sub {
+      font-size: 15px;
+      color: #AAAAAA;
+      font-weight: 300;
+    }
+
+    /* NAV INDEX */
+    .nav {
+      background: var(--beige);
+      padding: 40px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 16px;
+    }
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+    .nav-list a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .nav-list a:hover { border-color: var(--brown); }
+
+    /* MAIN LAYOUT */
+    .main { max-width: 860px; margin: 0 auto; padding: 64px 48px; }
+
+    /* SECTIONS */
+    .section { margin-bottom: 72px; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin: 32px 0 12px;
+    }
+
+    p { margin-bottom: 16px; color: var(--black); }
+    p:last-child { margin-bottom: 0; }
+
+    strong { font-weight: 600; }
+
+    /* DESTAQUE / CALLOUT */
+    .callout {
+      background: var(--beige);
+      border-left: 3px solid var(--brown);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .callout p { margin: 0; font-size: 15px; line-height: 1.6; }
+    .callout p + p { margin-top: 8px; }
+    .callout em { font-style: italic; color: var(--gray); }
+
+    /* QUOTE / EXEMPLO DE FALA */
+    .quote {
+      border-left: 2px solid var(--brown-light);
+      padding: 14px 20px;
+      margin: 16px 0;
+      background: #FAFAF8;
+    }
+    .quote p {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    /* TABELA */
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    thead tr { border-bottom: 2px solid var(--black); }
+    thead th {
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 14px;
+      color: var(--gray);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 14px 14px;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tbody td:first-child {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--brown);
+    }
+
+    /* PROMPT BLOCK — GEMINI */
+    .prompt-block {
+      background: #F7F5F2;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .prompt-block-header {
+      background: var(--brown);
+      color: var(--white);
+      padding: 8px 16px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .prompt-block-header::before {
+      content: "✦";
+      font-size: 10px;
+    }
+    .prompt-block pre {
+      padding: 20px;
+      font-family: 'Public Sans', monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--black);
+    }
+
+    /* ETAPA NUMERADA */
+    .steps { counter-reset: step; }
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+    .step-number {
+      counter-increment: step;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-content h3 { margin-top: 0; }
+
+    /* CHECKLIST */
+    .checklist { list-style: none; margin: 16px 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before {
+      content: "";
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--brown);
+      border-radius: 2px;
+      margin-top: 2px;
+    }
+
+    /* DIAS */
+    .days { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+    .day {
+      display: flex;
+      gap: 20px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      align-items: flex-start;
+    }
+    .day-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown);
+      white-space: nowrap;
+      min-width: 52px;
+      margin-top: 2px;
+    }
+    .day-content { font-size: 14px; line-height: 1.6; }
+
+    /* OBJEÇÕES */
+    .objections { display: flex; flex-direction: column; gap: 20px; margin-top: 8px; }
+    .objection {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .objection-trigger {
+      background: var(--beige-dark);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--gray);
+    }
+    .objection-response {
+      padding: 14px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      border-left: 3px solid var(--brown);
+    }
+
+    /* SINTOMAS LIST */
+    .symptoms { list-style: none; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+    .symptoms li {
+      font-size: 15px;
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .symptoms li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--brown);
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--beige);
+      border-top: 1px solid var(--border);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .footer-brand span { color: var(--brown); }
+    .footer-meta {
+      font-size: 12px;
+      color: var(--gray-light);
+      text-align: right;
+    }
+
+    /* PRINT */
+    @media print {
+      .nav { display: none; }
+      .header { padding: 40px 32px; }
+      .main { padding: 40px 32px; }
+      .footer { padding: 24px 32px; }
+      .prompt-block { break-inside: avoid; }
+      .step { break-inside: avoid; }
+      .day { break-inside: avoid; }
+    }
+
+    @media (max-width: 600px) {
+      .header, .nav, .footer { padding: 32px 24px; }
+      .main { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-eyebrow">Ágatha Iara Co. &nbsp;·&nbsp; Material interno</div>
+    <h1>Treinamento SDR<br><em>Winnie Oliveira</em></h1>
+    <p class="header-sub">Prospecção consultiva + Gemini como parceiro de trabalho &nbsp;·&nbsp; maio 2026</p>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-label">Neste documento</div>
+    <ul class="nav-list">
+      <li><a href="#papel">Seu papel</a></li>
+      <li><a href="#icp">Quem você busca</a></li>
+      <li><a href="#niveis">5 Níveis de consciência</a></li>
+      <li><a href="#conversa">A conversa em 4 etapas</a></li>
+      <li><a href="#objecoes">Gestão de objeções</a></li>
+      <li><a href="#gemini">Gemini como parceiro</a></li>
+      <li><a href="#exercicios">Exercícios práticos</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- 1. PAPEL -->
+    <section class="section" id="papel">
+      <div class="section-label">Seção 01</div>
+      <h2>O que você faz — e o que não faz</h2>
+
+      <p><strong>Você é a ponte.</strong> Seu único KPI é reunião agendada com a Ágatha.</p>
+      <p>Você não apresenta proposta, não cotiza, não explica serviço em detalhes, não negocia preço. Quando o assunto vai pra esse lado, você redireciona com naturalidade:</p>
+
+      <div class="quote">
+        <p>"Essa parte eu deixo com a Ágatha — ela consegue entender melhor o teu cenário e te passar o que faz mais sentido. Aliás, ela tem um horário na terça às 10h ou na quarta às 14h. Qual fica melhor pra você?"</p>
+      </div>
+
+      <p>Você se apresenta como <strong>parte da equipe da Ágatha</strong>, não como SDR. Algo como "suporte integrado", "time da Ágatha". Simples assim.</p>
+    </section>
+
+    <!-- 2. ICP -->
+    <section class="section" id="icp">
+      <div class="section-label">Seção 02</div>
+      <h2>Quem você tá buscando</h2>
+
+      <p>O lead certo tem pelo menos estas características:</p>
+      <ul class="symptoms">
+        <li>Dono ou gestor de PME com operação rodando — faturamento mínimo R$70k/mês</li>
+        <li>Profissional liberal: médico, dentista, psicólogo — com equipe e agenda cheia</li>
+        <li>Operação com gente, processo e caos — não um freelancer sozinho</li>
+      </ul>
+
+      <h3>Sintomas que identificam o match</h3>
+      <p>Se o lead descreve qualquer um desses cenários, ele é qualificado:</p>
+      <ul class="symptoms">
+        <li>Dono que não consegue tirar férias</li>
+        <li>Equipe que depende de uma única pessoa pra fazer qualquer coisa</li>
+        <li>Erro de digitação que gera prejuízo — venda com preço errado, pedido trocado</li>
+        <li>Cliente que reclama do atendimento, não do produto</li>
+        <li>Ninguém sabe por que a meta não bate</li>
+      </ul>
+    </section>
+
+    <!-- 3. 5 NÍVEIS -->
+    <section class="section" id="niveis">
+      <div class="section-label">Seção 03</div>
+      <h2>Os 5 Níveis de consciência</h2>
+
+      <p>Antes de mandar qualquer mensagem ou ligar, identifique onde o lead está. <strong>Isso muda tudo.</strong></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>O que ele sente</th>
+              <th>O que você faz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Problema</td>
+              <td>Sente a dor mas não colocou nome</td>
+              <td>Nomeie a dor por ele, gere identificação</td>
+            </tr>
+            <tr>
+              <td>2. Solução</td>
+              <td>Sabe que precisa resolver, não sabe como</td>
+              <td>Mostre que existe caminho, apresente a Ágatha</td>
+            </tr>
+            <tr>
+              <td>3. Produto</td>
+              <td>Sabe que tem consultoria, quer conhecer a sua</td>
+              <td>Mostre diferencial, convide pra conversa</td>
+            </tr>
+            <tr>
+              <td>4. Oferta</td>
+              <td>Considerando comprar, precisa de empurrão</td>
+              <td>Urgência leve, deixe a Ágatha fechar</td>
+            </tr>
+            <tr>
+              <td>5. Isca</td>
+              <td>Precisa de prova antes de qualquer coisa</td>
+              <td>Ofereça o diagnóstico gratuito de 30 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <p><strong>Como identificar:</strong> o que ele disse na última interação? Pediu informação, comparou com concorrente, disse que precisa resolver mas não sabe como? Isso posiciona ele no nível.</p>
+      </div>
+    </section>
+
+    <!-- 4. CONVERSA EM 4 ETAPAS -->
+    <section class="section" id="conversa">
+      <div class="section-label">Seção 04</div>
+      <h2>A conversa em 4 etapas</h2>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Primeiro contato — rapport antes de qualquer coisa</h3>
+            <p>Nunca abrir com "olá, somos a Ágatha Iara Co. e oferecemos...". Isso mata antes de começar.</p>
+            <div class="quote">
+              <p>"Oi, [Nome]! Aqui é a Winnie, faço parte da equipe da Ágatha Iara. Vi que você [ponto de conexão real: seguiu, comentou, foi indicado por X]. Posso te fazer uma pergunta rápida sobre como tá a operação aí?"</p>
+            </div>
+            <p>Se respondeu: ouve. Não vende. Pergunta mais.</p>
+            <div class="quote">
+              <p>"Muita gente que a gente conversa tá com [dor específica do perfil dele]. Você sente isso aí também?"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Qualificação — o que a Ágatha precisa saber</h3>
+            <p>Antes de agendar, colete as informações abaixo. Não precisa fazer como interrogatório — deixa fluir na conversa:</p>
+            <ul class="symptoms">
+              <li>Principal gargalo operacional hoje (em palavras dele, não seu diagnóstico)</li>
+              <li>Tamanho da equipe e se tem funcionários ou parceiros</li>
+              <li>O que já tentou fazer pra resolver</li>
+              <li>Abertura pra reunião online</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Criar valor antes de pedir o tempo dele</h3>
+            <p>Antes de agendar, deixa uma faísca — sem lista de features, só uma imagem de resultado:</p>
+            <div class="quote">
+              <p>"O que a Ágatha faz é diferente porque ela não entrega sistema — ela entra na operação, organiza o processo e sai com a equipe rodando sozinha. A maioria dos clientes libera o dono das decisões do dia a dia em 3 semanas."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Agendamento — sempre duas opções, nunca pergunta aberta</h3>
+            <div class="callout">
+              <p><strong>Nunca:</strong> "quando você tem tempo?"</p>
+              <p><strong>Sempre:</strong> "A Ágatha tem terça às 10h ou quarta às 14h. Qual fica melhor pra você?"</p>
+            </div>
+            <p>Se as duas não servem, oferece mais duas. Se evadir muito, registra como nível 1 e entra no fluxo de follow-up.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. OBJEÇÕES -->
+    <section class="section" id="objecoes">
+      <div class="section-label">Seção 05</div>
+      <h2>Gestão de objeções</h2>
+
+      <div class="objections">
+        <div class="objection">
+          <div class="objection-trigger">"Não é o momento agora"</div>
+          <div class="objection-response">
+            "Faz sentido. Quando costuma ser um momento melhor pra você pensar em organizar a operação? Pergunto porque a agenda da Ágatha fecha rápido e quero te guardar um horário."
+            <br><br>
+            <em style="color: #888; font-size: 13px;">Se não der abertura: guarda pro follow-up de 30 dias.</em>
+          </div>
+        </div>
+
+        <div class="objection">
+          <div class="objection-trigger">"Quanto custa?"</div>
+          <div class="objection-response">
+            "Depende muito do diagnóstico — a Ágatha consegue mapear o que faz sentido pro teu caso numa conversa de 30 minutos. Por isso que eu queria te conectar com ela antes de qualquer número."
+            <br><br>
+            <em style="color: #888; font-size: 13px;">Nunca citar preço. Sempre redireciona pra reunião.</em>
+          </div>
+        </div>
+
+        <div class="objection">
+          <div class="objection-trigger">"Me manda informação por aqui primeiro"</div>
+          <div class="objection-response">
+            "Claro! Mas o que a Ágatha faz é tão personalizado que qualquer material genérico vai parecer fora do teu contexto. A conversa de 30 minutos é literalmente mais rica que qualquer PDF. Te encaixo na terça ou na quarta?"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GEMINI -->
+    <section class="section" id="gemini">
+      <div class="section-label">Seção 06</div>
+      <h2>Gemini como parceiro de trabalho</h2>
+
+      <p>O Gemini não é pra automatizar o teu contato — é pra te <strong>preparar antes</strong> e <strong>praticar depois</strong>. A conversa continua sendo tua, humana, com tua personalidade.</p>
+
+      <h3>1 — Pesquisar o lead antes de entrar em contato</h3>
+      <p>Antes de qualquer mensagem, 3 minutos de pesquisa fazem toda a diferença.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">Prompt para o Gemini</div>
+        <pre>Me ajuda a pesquisar rápido sobre [nome da empresa ou pessoa]. Preciso de:
+- O que essa empresa faz / qual o segmento
+- Porte estimado e se tem equipe
+- Dores operacionais comuns em negócios desse tipo
+- Um ponto de conexão genuíno que eu possa usar pra abrir conversa
+
+Contexto: sou SDR e vou entrar em contato pela primeira vez no WhatsApp.
+Tom da abordagem: leve, mineiro, sem formalidade.</pre>
+      </div>
+
+      <h3>2 — Praticar a conversa antes de entrar em campo</h3>
+      <p>Esse é o mais importante. Antes de abordar um tipo de cliente novo, pratica com o Gemini.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">Prompt para o Gemini — Roleplay</div>
+        <pre>Quero praticar uma abordagem de prospecção. Você vai ser [perfil do lead
+— ex: dono de clínica odontológica com 5 funcionários em BH].
+
+Regras:
+- Seja realista: às vezes cético, às vezes curioso, sem aceitar tudo fácil
+- Não responda com entusiasmo exagerado
+- Reaja como alguém que recebe várias abordagens comerciais por semana
+- Se eu travar ou soar muito robótica, pode me dar um feedback rápido
+
+Eu começo a conversa.</pre>
+      </div>
+
+      <p>Depois da prática, pede feedback:</p>
+      <div class="prompt-block">
+        <div class="prompt-block-header">Prompt para o Gemini — Feedback</div>
+        <pre>Como foi minha abordagem? O que soou natural e o que soou de script?
+O que eu poderia ter feito diferente pra gerar mais interesse?</pre>
+      </div>
+
+      <h3>3 — Criar mensagem personalizada pra cada lead</h3>
+      <p>Nunca copiar e colar o mesmo texto pra todo mundo. Pede pro Gemini adaptar.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">Prompt para o Gemini — Mensagem de primeiro contato</div>
+        <pre>Cria uma mensagem de primeiro contato pra WhatsApp.
+
+Perfil do lead: [descrever — ex: médico com clínica própria, 3 atendentes, ativo no Instagram]
+Dor provável: [ex: agenda cheia mas equipe dependente dele pra tudo]
+Ponto de conexão: [ex: comentou num post da Ágatha sobre automação]
+Objetivo: gerar curiosidade e abrir conversa, não vender nada ainda
+Tom: leve, próximo, estilo mineiro — sem formalidade, sem robotismo, sem lista de benefícios
+
+Importante: não pode soar como script ou copy de vendas.
+Precisa parecer que veio de uma pessoa real que viu algo relevante.</pre>
+      </div>
+
+      <h3>4 — Tratar uma objeção que você travou</h3>
+      <p>Quando um lead jogar uma objeção que você não sabe como responder no momento, sai da conversa por um segundo e pede ajuda.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">Prompt para o Gemini — Objeção</div>
+        <pre>Estou prospectando e o lead disse: "[exatamente o que ele disse]"
+
+Como respondo de forma consultiva, sem pressionar, sem ser robótica,
+mantendo abertura pra uma conversa futura?
+
+Contexto: sou SDR, objetivo é agendar reunião com a consultora.
+Tom: leve, mineiro, humano.
+
+Me dá 2 opções de resposta.</pre>
+      </div>
+
+      <h3>5 — Follow-up depois de silêncio</h3>
+      <p>Quando o lead sumiu e você não sabe como reativar sem parecer insistente.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">Prompt para o Gemini — Reativação</div>
+        <pre>Um lead parou de responder depois de [descreva o último contato].
+Faz [X dias/semanas] que não fala.
+
+Me dá uma mensagem de follow-up que:
+- Não parece desespero nem cobrança
+- Gera curiosidade ou entrega algo de valor
+- Deixa abertura sem forçar
+
+Tom: leve, próximo, sem pressão.</pre>
+      </div>
+    </section>
+
+    <!-- 7. EXERCÍCIOS -->
+    <section class="section" id="exercicios">
+      <div class="section-label">Seção 07</div>
+      <h2>Exercícios práticos — esta semana</h2>
+
+      <div class="days">
+        <div class="day">
+          <div class="day-label">Dia 1</div>
+          <div class="day-content">
+            <strong>Entender a solução.</strong> Descreve em 3 frases o que a Ágatha faz, pra que tipo de empresa e qual resultado concreto entrega. Sem jargão. Lê em voz alta. Se soou natural, tá bom.
+          </div>
+        </div>
+        <div class="day">
+          <div class="day-label">Dia 2</div>
+          <div class="day-content">
+            <strong>Roleplay com Gemini.</strong> Escolhe um perfil — médico, dono de loja, restaurante. Pede pro Gemini ser esse perfil. Pratica a abordagem completa: rapport, qualificação, agendamento.
+          </div>
+        </div>
+        <div class="day">
+          <div class="day-label">Dia 3</div>
+          <div class="day-content">
+            <strong>Pesquisa de 5 leads.</strong> Pega 5 leads do funil. Usa o prompt de pesquisa do Gemini pra cada um. Anota dor provável e ponto de conexão antes de entrar em contato.
+          </div>
+        </div>
+        <div class="day">
+          <div class="day-label">Dia 4</div>
+          <div class="day-content">
+            <strong>Primeiro contato real.</strong> Aborda os 5 leads com mensagem personalizada (usa o prompt de criação de mensagem). Registra tudo no ClickUp: o que enviou, o que respondeu, nível de consciência estimado.
+          </div>
+        </div>
+        <div class="day">
+          <div class="day-label">Dia 5</div>
+          <div class="day-content">
+            <strong>Revisão.</strong> O que funcionou? O que travou? O que vai ajustar? Leva pra reunião semanal com a Ágatha.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CHECKLIST -->
+    <section class="section" id="checklist">
+      <div class="section-label">Seção 08</div>
+      <h2>Checklist — reunião de agendamento perfeita</h2>
+
+      <p>Antes de passar o lead pra Ágatha, você deve ter coletado:</p>
+
+      <ul class="checklist">
+        <li>Nome completo e empresa do lead</li>
+        <li>Principal dor em palavras dele — não o teu diagnóstico</li>
+        <li>Tamanho da equipe e porte do negócio</li>
+        <li>O que já tentou fazer pra resolver</li>
+        <li>Nível de abertura com tecnologia — usa algum sistema? qual?</li>
+        <li>Data e horário confirmados</li>
+        <li>Canal de comunicação confirmado — WhatsApp ou Meet</li>
+      </ul>
+
+      <div class="callout" style="margin-top: 40px;">
+        <p><strong>Uma última coisa.</strong> O Gemini é ferramenta, não muleta. Ele te ajuda a chegar preparada e a praticar — mas quem fecha a reunião é você, com a tua personalidade, do jeito mineiro que conecta.</p>
+        <p>Quando a conversa tiver fluindo, esquece o script. O script existe pra quando você travar, não pra ser lido palavra por palavra.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">Ágatha Iara <span>Co.</span></div>
+    <div class="footer-meta">
+      Material interno — uso exclusivo da equipe<br>
+      maio 2026
+    </div>
+  </footer>
+
+</body>
+</html>
